@@ -1,0 +1,147 @@
+/* ═══════════════════════════════════════════════════════════════════
+   16. EQUIPMENT / PERALATAN
+   ═══════════════════════════════════════════════════════════════════ */
+.equipment {
+  padding: 5rem 1.5rem;
+  background: var(--bg-alt);
+  position: relative;
+  z-index: 3;
+}
+.equipment-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.3rem;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.equip-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.6rem;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+.equip-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-lg);
+}
+.equip-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--primary-soft), var(--bg-elev));
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  margin-bottom: 1.3rem;
+  border: 1px solid var(--border);
+  transition: transform var(--transition);
+}
+.equip-card:hover .equip-icon {
+  transform: rotate(-8deg) scale(1.05);
+  background: linear-gradient(135deg, var(--primary), var(--primary-3));
+  color: #fff;
+}
+.equip-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+.equip-card .equip-desc {
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  margin-bottom: 1.1rem;
+  flex: 1;
+  line-height: 1.6;
+}
+.equip-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin-bottom: 1.2rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px dashed var(--border);
+}
+.equip-price .amount {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+.equip-price .unit {
+  font-size: 0.78rem;
+  color: var(--text-mute);
+}
+.equip-features {
+  list-style: none;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.equip-features li {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.equip-features i {
+  color: var(--success);
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+.equip-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.equip-actions .btn { flex: 1; }
+.equip-compare {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  background: var(--bg-elev);
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.equip-compare:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.equip-badge {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  box-shadow: 0 6px 16px var(--primary-glow);
+  z-index: 3;
+}
+.equip-badge.hot {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
+  animation: hotPulse 2s infinite;
+}

@@ -1,0 +1,12 @@
+/* ═══════════════════════════════════════════════════════════════════
+   29. RESPONSIVE: TABLET (≥ 600px)
+   ═══════════════════════════════════════════════════════════════════ */
+@media (min-width: 600px) {
+  .blog-grid { grid-template-columns: repeat(2, 1fr); }
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .equipment-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+}

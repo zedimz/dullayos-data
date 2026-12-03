@@ -1,0 +1,47 @@
+/* ═══════════════════════════════════════════════════════════════════
+   04. KEYFRAMES
+   ═══════════════════════════════════════════════════════════════════ */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes preloaderPulse {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.1) rotate(6deg); }
+}
+@keyframes preloaderFill {
+  0% { width: 0%; margin-left: 0; }
+  50% { width: 80%; margin-left: 0; }
+  100% { width: 0%; margin-left: 100%; }
+}
+@keyframes floatGlow {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.6; }
+  50% { transform: translate(-40px, 40px) scale(1.15); opacity: 0.9; }
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes hotPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes waPulse {
+  0%, 100% { box-shadow: 0 15px 35px rgba(34, 197, 94, 0.45); }
+  50% { box-shadow: 0 15px 50px rgba(34, 197, 94, 0.75); }
+}
+@keyframes bellShake {
+  0%, 100% { transform: rotate(0); }
+  10%, 30% { transform: rotate(-12deg); }
+  20%, 40% { transform: rotate(12deg); }
+}

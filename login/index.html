@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Masuk Admin — Dul Layos</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2563eb">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- warna sama persis dengan halaman utama -->
+  <link rel="stylesheet" href="/css/app/base/variables.css">
+  <link rel="stylesheet" href="/css/app/base/reset.css">
+  <link rel="stylesheet" href="/css/login/login.css">
+
+  <script>
+    // pasang tema sebelum render (sama dengan tema website: key "dl-theme")
+    try {
+      var t = localStorage.getItem('dl-theme') || localStorage.getItem('dulLayos_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+    } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <button class="login-theme" id="themeBtn" type="button" aria-label="Ganti tema">
+    <i class="fa-solid fa-moon" id="themeIcon"></i>
+  </button>
+
+  <main class="login-page">
+    <section class="login-card" aria-labelledby="loginTitle">
+
+      <div class="login-brand">
+        <div class="login-logo"><i class="fa-solid fa-tent"></i></div>
+        <div class="login-brand-text">
+          <span>Dul Layos</span>
+          <span>ADMIN PANEL</span>
+        </div>
+      </div>
+
+      <h1 class="login-title" id="loginTitle">Selamat Datang</h1>
+      <p class="login-sub">Masuk untuk mengelola konten website.</p>
+
+      <div class="login-alert" id="loginAlert" role="alert" hidden>
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span id="loginAlertText"></span>
+      </div>
+
+      <form id="loginForm" class="login-form" novalidate autocomplete="on">
+        <div class="field">
+          <label for="username">Username</label>
+          <div class="field-box">
+            <i class="fa-solid fa-user"></i>
+            <input id="username" name="username" type="text" placeholder="Masukkan username"
+                   autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="field-box">
+            <i class="fa-solid fa-lock"></i>
+            <input id="password" name="password" type="password" placeholder="Masukkan password"
+                   autocomplete="current-password" required>
+            <button type="button" class="field-eye" id="togglePw" aria-label="Tampilkan password">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+          <p class="caps-hint" id="capsHint" hidden><i class="fa-solid fa-arrow-up"></i> Caps Lock aktif</p>
+        </div>
+
+        <label class="remember">
+          <input type="checkbox" id="remember">
+          <span class="remember-box"><i class="fa-solid fa-check"></i></span>
+          <span>Ingat saya di perangkat ini (30 hari)</span>
+        </label>
+
+        <button type="submit" class="login-btn" id="loginBtn">
+          <span class="login-btn-text"><i class="fa-solid fa-right-to-bracket"></i> Masuk</span>
+          <span class="login-btn-load"><i class="fa-solid fa-circle-notch fa-spin"></i> Memeriksa...</span>
+        </button>
+      </form>
+
+      <a class="login-back" href="/"><i class="fa-solid fa-arrow-left"></i> Kembali ke website</a>
+    </section>
+
+    <p class="login-foot">© Dul Layos Tegal · Area khusus admin</p>
+  </main>
+
+  <script src="/js/dashboard/core/config.js"></script>
+  <script src="/js/login/login.js"></script>
+</body>
+</html>

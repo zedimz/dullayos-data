@@ -1,0 +1,65 @@
+/* ═══════════════════════════════════════════════════════════════════
+   TRUST BAR
+   Transparan: warna latar (biru) disediakan oleh .landing-top
+   (lihat sections/landing-top.css) supaya hero + trust bar menyatu.
+   ═══════════════════════════════════════════════════════════════════ */
+.trust-bar {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin-top: 0;
+  padding: 3rem 1rem 4rem;
+  background: transparent;
+  border: none;
+  overflow: hidden;
+}
+
+.trust-bar-inner {
+  width: 100%;      /* wajib: tanpa ini lebarnya ikut marquee & label bergeser */
+  min-width: 0;
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.trust-label {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-mute);
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  padding: 0 1rem;
+}
+
+.trust-marquee {
+  display: flex;
+  animation: marquee 35s linear infinite;
+  white-space: nowrap;
+  mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+  width: max-content;
+}
+
+.trust-marquee:hover {
+  animation-play-state: paused;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-dim);
+  opacity: 0.95;
+  flex-shrink: 0;
+  padding: 0 2.5rem;
+}
+
+.trust-item i {
+  font-size: 2rem;
+  color: var(--primary);
+}

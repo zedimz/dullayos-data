@@ -1,0 +1,127 @@
+/* ─────────────────────────────────────────────
+   AUTH & RIWAYAT LOGIN
+   ───────────────────────────────────────────── */
+html.auth-pending body { visibility: hidden; }
+[hidden] { display: none !important; }
+
+/* sidebar: akun yang sedang masuk */
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.7rem;
+  margin-bottom: 0.6rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+}
+.sidebar-user-avatar {
+  width: 34px; height: 34px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+  color: #fff; font-weight: 700; font-size: 0.82rem;
+  display: grid; place-items: center; flex-shrink: 0;
+}
+.sidebar-user-info { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.sidebar-user-info span:first-child {
+  font-size: 0.82rem; font-weight: 600; color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sidebar-user-info span:last-child {
+  font-size: 0.68rem; color: var(--text-mute);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* admin online */
+.online-item, .acct-item {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elev);
+}
+#onlineList, #accountList { display: flex; flex-direction: column; gap: 0.5rem; }
+.online-avatar {
+  position: relative;
+  width: 40px; height: 40px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+  color: #fff; font-weight: 700;
+  display: grid; place-items: center; flex-shrink: 0;
+}
+.online-dot {
+  position: absolute; right: -1px; bottom: -1px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--success); border: 2px solid var(--bg-card);
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+  animation: onlinePulse 2s infinite;
+}
+@keyframes onlinePulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+  70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+.online-body { flex: 1; min-width: 0; }
+.online-name { font-size: 0.86rem; font-weight: 600; color: var(--text); }
+.online-meta { font-size: 0.72rem; color: var(--text-mute); line-height: 1.45; word-break: break-word; }
+.tag-me, .tag-owner {
+  display: inline-block; padding: 1px 7px; border-radius: var(--radius-full);
+  font-size: 0.62rem; font-weight: 700; vertical-align: middle; margin-left: 4px;
+}
+.tag-me { background: var(--primary-soft); color: var(--primary); }
+.tag-owner { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+.count-pill {
+  display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px;
+  border-radius: var(--radius-full); background: var(--success); color: #fff;
+  font-size: 0.72rem; font-weight: 700; margin-left: 6px; vertical-align: middle;
+}
+
+/* filter */
+.hist-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.9rem; }
+.hist-chip {
+  padding: 0.4rem 0.85rem; border-radius: var(--radius-full);
+  font-size: 0.76rem; font-weight: 600;
+  background: var(--bg-elev); color: var(--text-dim);
+  border: 1px solid var(--border); transition: var(--transition-fast);
+}
+.hist-chip:hover { border-color: var(--primary); color: var(--primary); }
+.hist-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+/* daftar riwayat */
+#historyList { display: flex; flex-direction: column; gap: 0.5rem; }
+.hist-item {
+  display: flex; align-items: flex-start; gap: 0.75rem;
+  padding: 0.7rem 0.8rem; border-radius: var(--radius-sm);
+  background: var(--bg-elev); border-left: 3px solid var(--primary);
+  font-size: 0.82rem;
+}
+.hist-item.ok { border-left-color: var(--success); }
+.hist-item.out { border-left-color: var(--text-mute); }
+.hist-item.bad { border-left-color: var(--danger); }
+.hist-icon {
+  width: 30px; height: 30px; border-radius: var(--radius-xs);
+  display: grid; place-items: center; flex-shrink: 0; font-size: 0.78rem;
+}
+.hist-item.ok .hist-icon { background: rgba(16, 185, 129, 0.12); color: var(--success); }
+.hist-item.out .hist-icon { background: var(--border); color: var(--text-dim); }
+.hist-item.bad .hist-icon { background: rgba(239, 68, 68, 0.12); color: var(--danger); }
+.hist-body { flex: 1; min-width: 0; }
+.hist-text { color: var(--text); font-weight: 500; line-height: 1.4; word-break: break-word; }
+.hist-text strong { color: var(--primary); font-weight: 600; }
+.hist-item.bad .hist-text strong { color: var(--danger); }
+.hist-meta { font-size: 0.7rem; color: var(--text-mute); margin-top: 2px; word-break: break-word; }
+.hist-time { text-align: right; flex-shrink: 0; display: flex; flex-direction: column; font-family: var(--font-mono); }
+.hist-time span { font-size: 0.68rem; color: var(--text-dim); }
+.hist-time em { font-style: normal; font-size: 0.64rem; color: var(--text-mute); margin-top: 2px; }
+
+.acct-stat { text-align: right; display: flex; flex-direction: column; flex-shrink: 0; max-width: 45%; }
+.acct-stat span { font-size: 0.72rem; color: var(--text-dim); }
+.acct-stat em { font-style: normal; font-size: 0.68rem; color: var(--text-mute); }
+
+.card-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+@media (max-width: 560px) {
+  .hist-item { flex-wrap: wrap; }
+  .hist-time { width: 100%; flex-direction: row; justify-content: space-between; text-align: left; padding-left: 42px; }
+  .acct-item { flex-wrap: wrap; }
+  .acct-stat { max-width: none; width: 100%; text-align: left; padding-left: 52px; }
+}

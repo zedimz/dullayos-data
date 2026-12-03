@@ -1,0 +1,73 @@
+/* ═══════════════════════════════════════════════════════════════════
+   37. CTA & NEWSLETTER LANDSCAPE (2 KOLOM)
+   ═══════════════════════════════════════════════════════════════════ */
+@media (orientation: landscape) {
+  .cta-newsletter-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    align-items: stretch;
+    background: var(--bg-alt);
+    position: relative;
+    z-index: 3;
+  }
+  .cta-newsletter-wrapper .cta {
+    padding: 2rem 1rem 2rem 2rem;
+    height: 100%;
+    background: transparent;
+  }
+  .cta-newsletter-wrapper .cta-inner {
+    padding: 2rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-radius: var(--radius-lg);
+  }
+  .cta-newsletter-wrapper .cta h2 { font-size: 1.5rem; line-height: 1.2; margin-bottom: 0.5rem; }
+  .cta-newsletter-wrapper .cta p { font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.4; }
+  .cta-newsletter-wrapper .cta-actions { flex-direction: row; gap: 0.5rem; width: 100%; justify-content: center; }
+  .cta-newsletter-wrapper .cta-actions .btn { flex: 1; font-size: 0.85rem; padding: 0.7rem; justify-content: center; }
+
+  .cta-newsletter-wrapper .newsletter {
+    padding: 2rem 2rem 2rem 1rem;
+    height: 100%;
+    background: transparent;
+  }
+  .cta-newsletter-wrapper .newsletter-inner {
+    padding: 2rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-radius: var(--radius-lg);
+  }
+  .cta-newsletter-wrapper .newsletter-icon { width: 48px; height: 48px; font-size: 1.2rem; margin-bottom: 0.75rem; }
+  .cta-newsletter-wrapper .newsletter h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+  .cta-newsletter-wrapper .newsletter p { font-size: 0.85rem; margin-bottom: 1rem; line-height: 1.4; }
+  .cta-newsletter-wrapper .newsletter-form { flex-direction: column; gap: 0.5rem; width: 100%; }
+  .cta-newsletter-wrapper .newsletter-form input { width: 100%; min-width: auto; font-size: 0.85rem; padding: 0.7rem 0.9rem; text-align: center; }
+  .cta-newsletter-wrapper .newsletter-form .btn { width: 100%; font-size: 0.85rem; padding: 0.7rem 0.9rem; justify-content: center; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   38. CTA & NEWSLETTER PORTRAIT (1 KOLOM)
+   ═══════════════════════════════════════════════════════════════════ */
+@media (orientation: portrait) {
+  .cta-newsletter-wrapper { display: block; }
+  .cta-newsletter-wrapper .cta,
+  .cta-newsletter-wrapper .newsletter {
+    padding: 4rem 1.5rem;
+    height: auto;
+    width: 100%;
+  }
+  .cta-newsletter-wrapper .cta-inner,
+  .cta-newsletter-wrapper .newsletter-inner {
+    height: auto;
+    padding: 2rem 1.5rem;
+  }
+}

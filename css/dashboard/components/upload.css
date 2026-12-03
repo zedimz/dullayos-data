@@ -1,0 +1,67 @@
+/* ─────────────────────────────────────────────
+   16. UPLOAD AREA
+   ───────────────────────────────────────────── */
+.upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem 1rem;
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elev);
+  cursor: pointer;
+  text-align: center;
+  transition: var(--transition-fast);
+}
+
+.upload-area:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.upload-area i {
+  font-size: 1.5rem;
+  color: var(--primary);
+}
+
+.upload-area span {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+
+.upload-preview {
+  position: relative;
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+}
+
+.upload-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.upload-preview .remove-img {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-full);
+  background: var(--danger);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  transition: var(--transition-fast);
+}
+
+.upload-preview .remove-img:hover {
+  transform: scale(1.1);
+}

@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dul Layos Tegal — Persewaan Tenda, Layos & Peralatan Hajatan Terlengkap</title>
+  <meta name="description" content="Sewa tenda, layos, sound system, kursi meja, dan peralatan hajatan terlengkap di Tegal.">
+  <meta name="keywords" content="sewa tenda tegal, sewa layos, sound system tegal">
+  <meta name="author" content="Dul Layos Tegal">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:title" content="Dul Layos Tegal — Sewa Tenda & Peralatan Hajatan">
+  <meta property="og:description" content="Solusi perlengkapan hajatan terlengkap di Tegal.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://i.ibb.co.com/nqJNbSnp/Yuh-merapat-nyewa-layos-hub-08157772360.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Dul Layos Tegal",
+    "telephone": "+628157772360",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Tegal",
+      "addressRegion": "Jawa Tengah",
+      "addressCountry": "ID"
+    }
+  }
+  </script>
+
+  <!-- ═══ CSS (urutan penting: base → components → sections → responsive) ═══ -->
+  <!-- base -->
+  <link rel="stylesheet" href="css/app/base/variables.css">
+  <link rel="stylesheet" href="css/app/base/reset.css">
+  <link rel="stylesheet" href="css/app/base/animations.css">
+
+  <!-- components -->
+  <link rel="stylesheet" href="css/app/components/preloader.css">
+  <link rel="stylesheet" href="css/app/components/navbar.css">
+  <link rel="stylesheet" href="css/app/components/sidebar.css">
+  <link rel="stylesheet" href="css/app/components/section.css">
+  <link rel="stylesheet" href="css/app/components/buttons.css">
+
+  <!-- sections -->
+  <link rel="stylesheet" href="css/app/sections/hero.css">
+  <link rel="stylesheet" href="css/app/sections/hero-testimonial.css">
+  <link rel="stylesheet" href="css/app/sections/trust-bar.css">
+  <link rel="stylesheet" href="css/app/sections/landing-top.css">
+  <link rel="stylesheet" href="css/app/sections/blog.css">
+  <link rel="stylesheet" href="css/app/sections/features.css">
+  <link rel="stylesheet" href="css/app/sections/gallery.css">
+  <link rel="stylesheet" href="css/app/sections/equipment.css">
+  <link rel="stylesheet" href="css/app/sections/pricing.css">
+  <link rel="stylesheet" href="css/app/sections/testimonials.css">
+  <link rel="stylesheet" href="css/app/sections/team.css">
+  <link rel="stylesheet" href="css/app/sections/timeline.css">
+  <link rel="stylesheet" href="css/app/sections/faq.css">
+  <link rel="stylesheet" href="css/app/sections/cta-newsletter.css">
+  <link rel="stylesheet" href="css/app/sections/lokasi.css">
+  <link rel="stylesheet" href="css/app/sections/footer.css">
+
+  <!-- components -->
+  <link rel="stylesheet" href="css/app/components/floating.css">
+  <link rel="stylesheet" href="css/app/components/cookie-toast.css">
+  <link rel="stylesheet" href="css/app/components/modals.css">
+  <link rel="stylesheet" href="css/app/components/empty-state.css">
+
+  <!-- responsive -->
+  <link rel="stylesheet" href="css/app/responsive/tablet.css">
+  <link rel="stylesheet" href="css/app/responsive/desktop.css">
+  <link rel="stylesheet" href="css/app/responsive/mobile.css">
+  <link rel="stylesheet" href="css/app/responsive/small-mobile.css">
+  <link rel="stylesheet" href="css/app/responsive/landscape-phone.css">
+  <link rel="stylesheet" href="css/app/responsive/cta-orientation.css">
+
+  <!-- components -->
+  <link rel="stylesheet" href="css/app/components/gallery-modal-fix.css">
+</head>
+<body class="no-anim">
+
+<!-- ═══════════════ PRELOADER ═══════════════ -->
+<div class="preloader" id="preloader">
+  <div class="preloader-inner">
+    <div class="preloader-logo"><i class="fa-solid fa-tent"></i></div>
+    <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+    <div class="preloader-text">Dul Layos</div>
+  </div>
+</div>
+
+<!-- ═══════════════ SCROLL PROGRESS ═══════════════ -->
+<div class="scroll-progress">
+  <div class="scroll-progress-bar" id="scrollProgress"></div>
+</div>
+
+<!-- ═══════════════ ANNOUNCEMENT ═══════════════ -->
+<div class="announcement" id="announcement">
+  <div class="announcement-content">
+    <i class="fa-solid fa-bullhorn"></i>
+    <span id="announcementText">🎉 <strong>PROMO SPESIAL</strong> — Diskon 15% untuk sewa paket lengkap Tahun ini! Chat WA sekarang.</span>
+  </div>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Tutup">
+    <i class="fa-solid fa-times"></i>
+  </button>
+</div>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">
+      <div class="nav-logo-icon"><i class="fa-solid fa-tent"></i></div>
+      <div class="nav-logo-text">
+        <span>Dul Layos</span>
+        <span>SEWA AREA TEGAL</span>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <a href="#home">Beranda</a>
+      <a href="#blog">Artikel</a>
+      <a href="#katalog">Galeri</a>
+      <a href="#sewa">Peralatan</a>
+      <a href="#paket">Paket</a>
+      <a href="#testimoni">Testimoni</a>
+      <a href="#faq">FAQ</a>
+      <a href="#lokasi">Lokasi</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="favToggle" title="Favorit" onclick="toggleFavPanel()" aria-label="Favorit">
+        <i class="fa-regular fa-heart"></i>
+        <span class="badge" id="favCount" style="display:none">0</span>
+      </button>
+      <button class="icon-btn" id="themeToggle" title="Ganti tema" aria-label="Ganti tema">
+        <i class="fa-solid fa-moon" id="themeIcon"></i>
+      </button>
+      <button class="icon-btn hamburger" onclick="toggleSidebar()" title="Menu" aria-label="Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════ SIDEBAR ═══════════════ -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h3>NAVIGASI</h3>
+    <button class="sidebar-close" onclick="toggleSidebar()" aria-label="Tutup">&times;</button>
+  </div>
+  <ul class="sidebar-links">
+    <li><a href="#home" onclick="toggleSidebar()"><i class="fa-solid fa-house"></i> Beranda</a></li>
+    <li><a href="#blog" onclick="toggleSidebar()"><i class="fa-solid fa-newspaper"></i> Artikel</a></li>
+    <li><a href="#katalog" onclick="toggleSidebar()"><i class="fa-solid fa-images"></i> Galeri</a></li>
+    <li><a href="#sewa" onclick="toggleSidebar()"><i class="fa-solid fa-boxes-packing"></i> Peralatan</a></li>
+    <li><a href="#paket" onclick="toggleSidebar()"><i class="fa-solid fa-crown"></i> Paket Bundling</a></li>
+    <li><a href="#testimoni" onclick="toggleSidebar()"><i class="fa-solid fa-star"></i> Testimoni</a></li>
+    <li><a href="#faq" onclick="toggleSidebar()"><i class="fa-solid fa-circle-question"></i> FAQ</a></li>
+    <li><a href="#lokasi" onclick="toggleSidebar()"><i class="fa-solid fa-location-dot"></i> Lokasi</a></li>
+  </ul>
+  <div class="sidebar-footer">
+    <a href="https://wa.me/628157772360?text=Halo%20Admin%20Dul%20Layos" target="_blank" class="sidebar-cta">
+      <i class="fa-brands fa-whatsapp"></i> Chat Admin
+    </a>
+  </div>
+</aside>
+
+<!-- ═══════════════ LANDING TOP: HERO + TRUST BAR (1 layar penuh) ═══════════════
+     Styling blok ini ada di css/app/sections/landing-top.css -->
+<div class="landing-top" id="landingTop">
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge reveal">
+        <span class="pulse"></span>
+        <span id="heroBadge">Melayani 24 Jam · Area Tegal & Sekitarnya</span>
+      </div>
+
+      <h1 class="hero-title reveal" id="heroTitle">
+        Sewa <span class="accent">Tenda, Layos & Equipment</span> Hajatan Terlengkap
+      </h1>
+
+      <p class="hero-subtitle reveal" id="heroSubtitle">
+        Solusi perlengkapan hajatan, pesta pernikahan, khitanan, dan event besar.
+        Peralatan bersih, rapi, terawat, dan siap melayani dengan profesional.
+      </p>
+
+      <div class="hero-actions reveal" id="heroActions">
+        <a href="#sewa" class="btn btn-primary">
+          <i class="fa-solid fa-boxes-packing"></i> <span id="heroBtnPrimary">Lihat Peralatan</span>
+        </a>
+        <a href="https://wa.me/628157772360?text=Halo%20Admin%20Dul%20Layos" target="_blank" class="btn btn-outline">
+          <i class="fa-brands fa-whatsapp"></i> <span id="heroBtnSecondary">Tanya Admin</span>
+        </a>
+      </div>
+
+      <div class="hero-stats reveal" id="heroStats">
+        <!-- di-generate JS -->
+      </div>
+    </div>
+
+    <div class="hero-side" id="heroSide">
+      <div class="hero-testi-slot" id="heroTestiSlot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TRUST BAR ═══════════════ -->
+<section class="trust-bar">
+  <div class="trust-bar-inner">
+    <p class="trust-label" id="trustLabel">Dipercaya oleh 300+ keluarga di Tegal</p>
+    <div class="trust-marquee" id="trustMarquee">
+      <!-- di-generate JS -->
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- ═══════════════ BLOG / ARTIKEL ═══════════════ -->
+<section class="blog" id="blog">
+  <div class="section-header reveal">
+    <span class="section-tag" id="blogTag"><i class="fa-solid fa-newspaper"></i> ARTIKEL</span>
+    <h2 class="section-title" id="blogTitle">Tips & Inspirasi Hajatan</h2>
+    <p class="section-subtitle" id="blogSubtitle">Panduan praktis dan inspirasi untuk membuat acara Anda lebih berkesan.</p>
+  </div>
+
+  <div class="blog-grid" id="blogGrid">
+    <div class="empty-state-public">
+      <i class="fa-solid fa-spinner fa-spin"></i>
+      <h3>Memuat...</h3>
+      <p>Tunggu sebentar, sedang ambil data dari server.</p>
+    </div>
+  </div>
+
+  <div style="text-align: center; margin-top: 2.5rem;">
+    <a href="https://wa.me/628157772360?text=Halo%20Admin" target="_blank" class="btn btn-outline reveal">
+      <i class="fa-brands fa-whatsapp"></i> Tanya Langsung ke Admin
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════ KENAPA PILIH KAMI ═══════════════ -->
+<section class="features">
+  <div class="section-header reveal">
+    <span class="section-tag" id="featuresTag"><i class="fa-solid fa-award"></i> KEUNGGULAN</span>
+    <h2 class="section-title" id="featuresTitle">Kenapa Pilih Dul Layos?</h2>
+    <p class="section-subtitle" id="featuresSubtitle">Kami tidak hanya menyewakan peralatan — kami memberikan pengalaman hajatan yang tenang dan profesional.</p>
+  </div>
+
+  <div class="features-grid" id="featuresGrid">
+    <!-- di-generate JS -->
+  </div>
+</section>
+
+<!-- ═══════════════ KATALOG / GALERI ═══════════════ -->
+<section class="katalog" id="katalog">
+  <div class="section-header reveal">
+    <span class="section-tag" id="galleryTag"><i class="fa-solid fa-images"></i> GALERI</span>
+    <h2 class="section-title" id="galleryTitle">Album Dokumentasi</h2>
+    <p class="section-subtitle" id="gallerySubtitle">Klik gambar untuk memperbesar. Klik hati untuk simpan ke favorit.</p>
+  </div>
+
+  <div class="katalog-controls reveal">
+    <div class="search-box">
+      <i class="fa-solid fa-search"></i>
+      <input type="text" id="gallerySearch" placeholder="Cari album..." oninput="filterGallery()">
+    </div>
+    <div class="filter-tabs" id="galleryFilterTabs">
+      <!-- di-generate JS -->
+    </div>
+  </div>
+
+  <div class="gallery-grid" id="galleryGrid">
+    <div class="empty-state-public">
+      <i class="fa-solid fa-spinner fa-spin"></i>
+      <h3>Memuat...</h3>
+      <p>Tunggu sebentar, sedang ambil data dari server.</p>
+    </div>
+  </div>
+  <!-- Tombol Lihat Semua Galeri -->
+<div style="text-align: center; margin-top: 2.5rem;">
+  <button class="btn-view-all-gallery" onclick="openGalleryModal()">
+    <i class="fa-solid fa-images"></i> Lihat Semua Galeri
+  </button>
+</div>
+</section>
+
+<!-- ═══════════════ EQUIPMENT / SEWA ═══════════════ -->
+<section class="equipment" id="sewa">
+  <div class="section-header reveal">
+    <span class="section-tag" id="equipmentTag"><i class="fa-solid fa-boxes-packing"></i> PERALATAN</span>
+    <h2 class="section-title" id="equipmentTitle">Sewa Peralatan Hajatan</h2>
+    <p class="section-subtitle" id="equipmentSubtitle">Pilih unit sesuai kebutuhan. Harga bisa nego untuk paket besar.</p>
+  </div>
+
+  <div class="equipment-grid" id="equipmentGrid">
+    <div class="empty-state-public">
+      <i class="fa-solid fa-spinner fa-spin"></i>
+      <h3>Memuat...</h3>
+      <p>Tunggu sebentar, sedang ambil data dari server.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PAKET BUNDLING ═══════════════ -->
+<section class="pricing" id="paket">
+  <div class="section-header reveal">
+    <span class="section-tag" id="pricingTag"><i class="fa-solid fa-crown"></i> PAKET BUNDLING</span>
+    <h2 class="section-title" id="pricingTitle">Paket Hemat untuk Acara Anda</h2>
+    <p class="section-subtitle" id="pricingSubtitle">Pilih paket sesuai ukuran acara. Bisa custom sesuai kebutuhan.</p>
+  </div>
+
+  <div class="pricing-grid" id="pricingGrid">
+    <!-- di-generate JS -->
+  </div>
+</section>
+
+<!-- ═══════════════ TESTIMONI ═══════════════ -->
+<section class="testimonials" id="testimoni">
+  <div class="section-header reveal">
+    <span class="section-tag" id="testiTag"><i class="fa-solid fa-star"></i> TESTIMONI</span>
+    <h2 class="section-title" id="testiTitle">Kata Pelanggan Kami</h2>
+    <p class="section-subtitle" id="testiSubtitle">Ratusan keluarga sudah mempercayakan hajatannya kepada Dul Layos.</p>
+  </div>
+
+  <div class="testi-carousel">
+    <button class="testi-nav prev" onclick="testiPrev()" aria-label="Sebelumnya">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <div class="testi-viewport" id="testiViewport">
+      <div class="testi-track" id="testiTrack">
+        <div class="empty-state-public">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          <h3>Memuat...</h3>
+          <p>Tunggu sebentar, sedang ambil data dari server.</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="testi-nav next" onclick="testiNext()" aria-label="Selanjutnya">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <div class="testi-dots" id="testiDots"></div>
+</section>
+
+<!-- ═══════════════ TEAM ═══════════════ -->
+<section class="team">
+  <div class="section-header reveal">
+    <span class="section-tag" id="teamTag"><i class="fa-solid fa-people-group"></i> TIM KAMI</span>
+    <h2 class="section-title" id="teamTitle">Orang-Orang di Balik Layar</h2>
+    <p class="section-subtitle" id="teamSubtitle">Tim yang siap melayani hajatan Anda dengan sepenuh hati.</p>
+  </div>
+
+  <div class="team-grid" id="teamGrid">
+    <div class="empty-state-public">
+      <i class="fa-solid fa-spinner fa-spin"></i>
+      <h3>Memuat...</h3>
+      <p>Tunggu sebentar, sedang ambil data dari server.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TIMELINE ═══════════════ -->
+<section class="timeline-section">
+  <div class="section-header reveal">
+    <span class="section-tag" id="timelineTag"><i class="fa-solid fa-timeline"></i> PERJALANAN</span>
+    <h2 class="section-title" id="timelineTitle">Sejarah Dul Layos</h2>
+    <p class="section-subtitle" id="timelineSubtitle">Perjalanan kami dari usaha kecil hingga menjadi pilihan hajatan di Tegal.</p>
+  </div>
+
+  <div class="timeline" id="timelineList">
+    <!-- di-generate JS -->
+  </div>
+</section>
+
+<!-- ═══════════════ FAQ ═══════════════ -->
+<section class="faq" id="faq">
+  <div class="section-header reveal">
+    <span class="section-tag" id="faqTag"><i class="fa-solid fa-circle-question"></i> FAQ</span>
+    <h2 class="section-title" id="faqTitle">Pertanyaan yang Sering Ditanya</h2>
+    <p class="section-subtitle" id="faqSubtitle">Belum nemu jawabannya? Langsung chat WhatsApp kami.</p>
+  </div>
+
+  <div class="faq-search reveal">
+    <i class="fa-solid fa-search"></i>
+    <input type="text" id="faqSearch" placeholder="Cari pertanyaan..." oninput="searchFaq()">
+  </div>
+
+  <div class="faq-list" id="faqList">
+    <!-- di-generate JS -->
+  </div>
+</section>
+
+<!-- ═══════════════ CTA + NEWSLETTER (WRAPPER) ═══════════════ -->
+<div class="cta-newsletter-wrapper">
+
+  <section class="cta">
+    <div class="cta-inner reveal">
+      <h2 id="ctaTitle">Siap Bikin Acara Anda Berkesan?</h2>
+      <p id="ctaSubtitle">Chat kami sekarang dan dapatkan konsultasi gratis untuk kebutuhan hajatan Anda. Respon cepat 24 jam.</p>
+      <div class="cta-actions">
+        <a href="https://wa.me/628157772360?text=Halo%20Admin" target="_blank" class="btn">
+          <i class="fa-brands fa-whatsapp"></i> <span id="ctaBtnWa">Chat WhatsApp</span>
+        </a>
+        <a href="tel:+628157772360" class="btn btn-outline">
+          <i class="fa-solid fa-phone"></i> <span id="ctaBtnTelp">Telepon Langsung</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter">
+    <div class="newsletter-inner reveal">
+      <div class="newsletter-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+      <h3 id="newsletterTitle">Dapatkan Info Promo & Tips</h3>
+      <p id="newsletterSubtitle">Subscribe untuk menerima penawaran spesial dan tips hajatan langsung ke WhatsApp atau email Anda.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault();subscribeNewsletter()">
+        <input type="text" id="newsletterInput" placeholder="Nomor WhatsApp atau email">
+        <button type="submit" class="btn btn-primary">
+          <i class="fa-solid fa-paper-plane"></i> <span id="newsletterBtn">Subscribe</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+</div>
+
+<!-- ═══════════════ LOKASI + KONTAK ═══════════════ -->
+<section class="lokasi" id="lokasi">
+  <div class="section-header reveal">
+    <span class="section-tag" id="lokasiTag"><i class="fa-solid fa-location-dot"></i> LOKASI & KONTAK</span>
+    <h2 class="section-title" id="lokasiTitle">Kunjungi Kami</h2>
+    <p class="section-subtitle" id="lokasiSubtitle">Silakan datang langsung atau hubungi kami untuk info lebih lanjut.</p>
+  </div>
+
+  <div class="lokasi-grid">
+    <div class="map-wrap reveal">
+      <iframe
+        id="lokasiMap"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.320491848529!2d109.1383888!3d-6.9714375!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwNTgnMTcuMiJTIDEwOcKwMDgnMTguMiJF!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid"
+        title="Lokasi Dul Layos Tegal"
+        allowfullscreen=""
+        loading="lazy">
+      </iframe>
+    </div>
+
+    <div class="contact-info" id="contactInfo">
+      <!-- di-generate JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand reveal">
+        <h3 id="footerBrand">Dul Layos Tegal</h3>
+        <p id="footerBrandDesc">Persewaan tenda, layos, sound system, kursi meja, dan peralatan hajatan terlengkap di Tegal. Melayani dengan sepenuh hati sejak 2015.</p>
+        <div class="footer-socials" id="footerSocials">
+          <!-- di-generate JS -->
+        </div>
+      </div>
+
+      <div class="footer-col reveal">
+        <h4 id="footerLayananTitle">Layanan</h4>
+        <ul id="footerLayananList">
+          <!-- di-generate JS -->
+        </ul>
+      </div>
+
+      <div class="footer-col reveal">
+        <h4 id="footerNavTitle">Navigasi</h4>
+        <ul id="footerNavList">
+          <!-- di-generate JS -->
+        </ul>
+      </div>
+
+      <div class="footer-col reveal">
+        <h4 id="footerKontakTitle">Kontak</h4>
+        <ul id="footerKontakList">
+          <!-- di-generate JS -->
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p id="footerCopyright">&copy; 2013-2026 <strong>Dul Layos Tegal</strong>. All Rights Reserved.</p>
+      <div class="footer-bottom-links" id="footerBottomLinks">
+        <!-- di-generate JS -->
+      </div>
+      <p id="footerMadeWith">Dibuat dengan <i class="fa-solid fa-heart" style="color: var(--danger);"></i> di Tegal</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════ STICKY MOBILE CTA ═══════════════ -->
+<div class="sticky-cta" id="stickyCta">
+  <a href="https://wa.me/628157772360" target="_blank" class="btn btn-success">
+    <i class="fa-brands fa-whatsapp"></i> Chat WA
+  </a>
+  <a href="tel:+628157772360" class="btn btn-primary">
+    <i class="fa-solid fa-phone"></i> Telepon
+  </a>
+</div>
+
+<!-- ═══════════════ FLOATING BUTTONS ═══════════════ -->
+<a href="https://wa.me/628157772360" target="_blank" class="float-wa" title="Chat WhatsApp" aria-label="Chat WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+<button class="float-top" id="floatTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Kembali ke atas" aria-label="Kembali ke atas">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<!-- ═══════════════ COOKIE CONSENT ═══════════════ -->
+<div class="cookie-consent" id="cookieConsent">
+  <h4><i class="fa-solid fa-cookie-bite"></i> Kami Pakai Cookies</h4>
+  <p>Website ini menggunakan cookies untuk meningkatkan pengalaman Anda. Dengan melanjutkan, Anda setuju dengan kebijakan kami.</p>
+  <div class="cookie-consent-actions">
+    <button class="btn btn-ghost" onclick="dismissCookie()">Nanti</button>
+    <button class="btn btn-primary" onclick="acceptCookie()">Setuju</button>
+  </div>
+</div>
+
+<!-- ═══════════════ LIGHTBOX ═══════════════ -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-nav prev" onclick="lightboxNav(-1)" aria-label="Sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
+  <img id="lightboxImg" src="" alt="Preview">
+  <button class="lightbox-nav next" onclick="lightboxNav(1)" aria-label="Selanjutnya"><i class="fa-solid fa-chevron-right"></i></button>
+  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Tutup"><i class="fa-solid fa-times"></i></button>
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<!-- ═══════════════ MODAL SEWA ═══════════════ -->
+<div class="modal" id="sewaModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeSewaModal()" aria-label="Tutup"><i class="fa-solid fa-times"></i></button>
+    <h3>Form Pemesanan</h3>
+    <p class="modal-sub">Isi data acara Anda, kami akan konfirmasi via WhatsApp.</p>
+
+    <div class="form-group">
+      <label class="form-label">Unit yang disewa</label>
+      <input type="text" class="form-input" id="modalItem" readonly>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Nama Anda</label>
+        <input type="text" class="form-input" id="modalName" placeholder="Budi Santoso">
+      </div>
+      <div class="form-group">
+        <label class="form-label">No. WhatsApp</label>
+        <input type="tel" class="form-input" id="modalPhone" placeholder="08123456789">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Tanggal Acara</label>
+        <input type="date" class="form-input" id="modalDate">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Jumlah Unit</label>
+        <input type="number" class="form-input" id="modalQty" placeholder="100" min="1">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Catatan (opsional)</label>
+      <textarea class="form-textarea" id="modalNote" placeholder="Contoh: butuh warna cover biru..."></textarea>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeSewaModal()">Batal</button>
+      <button class="btn btn-success" onclick="submitSewa()">
+        <i class="fa-brands fa-whatsapp"></i> Kirim via WA
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ MODAL COMPARE ═══════════════ -->
+<div class="modal" id="compareModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeCompare()" aria-label="Tutup"><i class="fa-solid fa-times"></i></button>
+    <h3>Bandingkan Peralatan</h3>
+    <p class="modal-sub" id="compareSub">—</p>
+    <div id="compareContent"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ MODAL ARTIKEL ═══════════════ -->
+<div class="article-modal" id="articleModal">
+  <div class="article-modal-header">
+    <div class="article-modal-inner">
+      <a href="#" class="article-modal-back" onclick="event.preventDefault();closeArticle()">
+        <i class="fa-solid fa-arrow-left"></i> Kembali
+      </a>
+      <span style="font-size:0.82rem;color:var(--text-mute);">
+        <i class="fa-solid fa-newspaper"></i> Artikel Dul Layos
+      </span>
+    </div>
+  </div>
+  <div class="article-body" id="articleBody"></div>
+</div>
+<!-- Modal Semua Galeri -->
+<div class="gallery-modal" id="galleryModal">
+  <div class="gallery-modal-header">
+    <h3>Semua Galeri</h3>
+    <button class="gallery-modal-close" onclick="closeGalleryModal()"><i class="fa-solid fa-times"></i></button>
+  </div>
+  <div class="gallery-modal-body">
+    <div class="gallery-grid" id="galleryModalGrid"></div>
+  </div>
+</div>
+<!-- ═══════════════ TOAST ═══════════════ -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══ JS (urutan penting: jangan diubah) ═══ -->
+<!-- data -->
+<script src="js/app/data/teks.js"></script>
+
+<!-- core -->
+<script src="js/app/core/config.js"></script>
+<script src="js/app/core/utils.js"></script>
+<script src="js/app/core/state.js"></script>
+
+<!-- data -->
+<script src="js/app/data/api.js"></script>
+
+<!-- render -->
+<script src="js/app/render/teks.js"></script>
+<script src="js/app/render/empty-state.js"></script>
+<script src="js/app/render/blog.js"></script>
+<script src="js/app/render/gallery.js"></script>
+<script src="js/app/render/equipment.js"></script>
+<script src="js/app/render/testimonials.js"></script>
+<script src="js/app/render/team.js"></script>
+<script src="js/app/render/rating.js"></script>
+<script src="js/app/render/render-all.js"></script>
+
+<!-- ui -->
+<script src="js/app/ui/preloader.js"></script>
+<script src="js/app/ui/toast.js"></script>
+<script src="js/app/ui/theme.js"></script>
+<script src="js/app/ui/sidebar.js"></script>
+<script src="js/app/ui/announcement.js"></script>
+<script src="js/app/ui/scroll.js"></script>
+<script src="js/app/ui/reveal.js"></script>
+<script src="js/app/ui/counter.js"></script>
+
+<!-- features -->
+<script src="js/app/features/gallery-filter.js"></script>
+<script src="js/app/features/favorites.js"></script>
+<script src="js/app/features/lightbox.js"></script>
+<script src="js/app/features/modal-sewa.js"></script>
+<script src="js/app/features/modal-compare.js"></script>
+<script src="js/app/features/modal-artikel.js"></script>
+<script src="js/app/features/faq.js"></script>
+<script src="js/app/features/newsletter.js"></script>
+<script src="js/app/features/cookie.js"></script>
+
+<!-- ui -->
+<script src="js/app/ui/keyboard.js"></script>
+<script src="js/app/ui/smooth-scroll.js"></script>
+<script src="js/app/ui/auto-theme.js"></script>
+<script src="js/app/ui/visibility.js"></script>
+<script src="js/app/ui/cta-layout.js"></script>
+
+<!-- components -->
+<script src="js/app/components/testi-carousel.js"></script>
+<script src="js/app/components/hero-testi-carousel.js"></script>
+<script src="js/app/components/hero-layout.js"></script>
+
+<!-- boot -->
+<script src="js/app/boot/expose-global.js"></script>
+<script src="js/app/boot/init.js"></script>
+<script src="js/app/boot/boot.js"></script>
+</body>
+</html>

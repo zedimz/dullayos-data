@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" class="auth-pending">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Dashboard Admin — Dul Layos</title>
+  <meta name="description" content="Dashboard admin Dul Layos untuk kelola artikel, testimoni, galeri, peralatan, dan tim.">
+  <meta name="theme-color" content="#2563eb">
+
+  <!-- 🔐 Guard login: tanpa token → langsung ke /login -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('dulLayos_token') || sessionStorage.getItem('dulLayos_token'); } catch (e) {}
+      if (!t) { location.replace('/login'); }
+    })();
+  </script>
+  <style>html.auth-pending body{visibility:hidden}</style>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- ═══ CSS Dashboard (urutan penting) ═══ -->
+  <!-- base -->
+  <link rel="stylesheet" href="/css/dashboard/base/variables.css">
+  <link rel="stylesheet" href="/css/dashboard/base/reset.css">
+
+  <!-- layout -->
+  <link rel="stylesheet" href="/css/dashboard/layout/sidebar.css">
+  <link rel="stylesheet" href="/css/dashboard/layout/main-topbar.css">
+  <link rel="stylesheet" href="/css/dashboard/layout/content.css">
+
+  <!-- components -->
+  <link rel="stylesheet" href="/css/dashboard/components/stats.css">
+  <link rel="stylesheet" href="/css/dashboard/components/card.css">
+  <link rel="stylesheet" href="/css/dashboard/components/activity.css">
+  <link rel="stylesheet" href="/css/dashboard/components/backend-status.css">
+  <link rel="stylesheet" href="/css/dashboard/components/toolbar.css">
+  <link rel="stylesheet" href="/css/dashboard/components/buttons.css">
+  <link rel="stylesheet" href="/css/dashboard/components/list-items.css">
+  <link rel="stylesheet" href="/css/dashboard/components/empty-state.css">
+  <link rel="stylesheet" href="/css/dashboard/components/form.css">
+  <link rel="stylesheet" href="/css/dashboard/components/upload.css">
+  <link rel="stylesheet" href="/css/dashboard/components/modal.css">
+  <link rel="stylesheet" href="/css/dashboard/components/lightbox.css">
+  <link rel="stylesheet" href="/css/dashboard/components/toast.css">
+  <link rel="stylesheet" href="/css/dashboard/components/loading.css">
+
+  <!-- base -->
+  <link rel="stylesheet" href="/css/dashboard/base/scrollbar.css">
+
+  <!-- responsive -->
+  <link rel="stylesheet" href="/css/dashboard/responsive/tablet.css">
+  <link rel="stylesheet" href="/css/dashboard/responsive/mobile.css">
+  <link rel="stylesheet" href="/css/dashboard/responsive/small-mobile.css">
+  <link rel="stylesheet" href="/css/dashboard/responsive/landscape.css">
+
+  <!-- base -->
+  <link rel="stylesheet" href="/css/dashboard/base/accessibility.css">
+  <link rel="stylesheet" href="/css/dashboard/base/utilities.css">
+
+  <!-- components -->
+  <link rel="stylesheet" href="/css/dashboard/components/patch-item-cards.css">
+  <link rel="stylesheet" href="/css/dashboard/components/history.css">
+</head>
+<body class="no-anim">
+
+<!-- ═══════════════════════════════════════════════════════
+     SIDEBAR
+     ═══════════════════════════════════════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="sidebar-logo"><i class="fa-solid fa-tent"></i></div>
+    <div class="sidebar-brand-text">
+      <span>Dul Layos</span>
+      <span>ADMIN PANEL</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <p class="sidebar-nav-label">Utama</p>
+    <button class="nav-item active" data-page="overview">
+      <i class="fa-solid fa-chart-pie"></i>
+      <span>Overview</span>
+    </button>
+
+    <p class="sidebar-nav-label">Konten</p>
+    <button class="nav-item" data-page="artikel">
+      <i class="fa-solid fa-newspaper"></i>
+      <span>Artikel</span>
+      <span class="nav-badge" id="badge-artikel">0</span>
+    </button>
+    <button class="nav-item" data-page="testimoni">
+      <i class="fa-solid fa-star"></i>
+      <span>Testimoni</span>
+      <span class="nav-badge" id="badge-testimoni">0</span>
+    </button>
+    <button class="nav-item" data-page="galeri">
+      <i class="fa-solid fa-images"></i>
+      <span>Galeri</span>
+      <span class="nav-badge" id="badge-galeri">0</span>
+    </button>
+    <button class="nav-item" data-page="peralatan">
+      <i class="fa-solid fa-boxes-packing"></i>
+      <span>Peralatan</span>
+      <span class="nav-badge" id="badge-peralatan">0</span>
+    </button>
+    <button class="nav-item" data-page="tim">
+      <i class="fa-solid fa-people-group"></i>
+      <span>Tim Kami</span>
+      <span class="nav-badge" id="badge-tim">0</span>
+    </button>
+
+    <p class="sidebar-nav-label">Sistem</p>
+    <button class="nav-item" data-page="settings">
+      <i class="fa-solid fa-gear"></i>
+      <span>Pengaturan</span>
+    </button>
+    <button class="nav-item owner-only" data-page="history" hidden>
+      <i class="fa-solid fa-clock-rotate-left"></i>
+      <span>Riwayat Login</span>
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="sidebar-user-avatar" id="sidebar-user-avatar">A</div>
+      <div class="sidebar-user-info">
+        <span id="sidebar-user-name">Admin</span>
+        <span id="sidebar-user-role">Memuat...</span>
+      </div>
+    </div>
+    <button class="btn-ghost-full" onclick="handleLogout()">
+      <i class="fa-solid fa-arrow-right-from-bracket"></i>
+      <span>Keluar</span>
+    </button>
+  </div>
+</aside>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     MAIN
+     ═══════════════════════════════════════════════════════ -->
+<main class="main">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <button class="topbar-toggle" onclick="toggleSidebar()" aria-label="Menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <div class="topbar-title">
+      <h1 id="page-title">Overview</h1>
+      <p id="page-sub">Ringkasan aktivitas website</p>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="icon-btn" id="themeToggle" title="Ganti tema">
+        <i class="fa-solid fa-moon" id="themeIcon"></i>
+      </button>
+      <button class="icon-btn" onclick="refreshAll()" title="Refresh dari GitHub">
+        <i class="fa-solid fa-rotate"></i>
+      </button>
+      <div class="topbar-user">
+        <div class="topbar-avatar" id="topbar-avatar">A</div>
+        <div class="topbar-user-info">
+          <span class="topbar-user-name" id="topbar-user-name">Admin</span>
+          <span class="topbar-user-role" id="topbar-user-role">Memuat...</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ═══════════════ PAGE: OVERVIEW ═══════════════ -->
+    <section class="page active" id="page-overview">
+      <div class="stats-grid">
+        <div class="stat-card" data-color="blue">
+          <div class="stat-icon"><i class="fa-solid fa-newspaper"></i></div>
+          <div class="stat-info">
+            <p class="stat-label">Total Artikel</p>
+            <p class="stat-value" id="stat-artikel">0</p>
+          </div>
+        </div>
+        <div class="stat-card" data-color="gold">
+          <div class="stat-icon"><i class="fa-solid fa-star"></i></div>
+          <div class="stat-info">
+            <p class="stat-label">Total Testimoni</p>
+            <p class="stat-value" id="stat-testimoni">0</p>
+          </div>
+        </div>
+        <div class="stat-card" data-color="cyan">
+          <div class="stat-icon"><i class="fa-solid fa-images"></i></div>
+          <div class="stat-info">
+            <p class="stat-label">Total Galeri</p>
+            <p class="stat-value" id="stat-galeri">0</p>
+          </div>
+        </div>
+        <div class="stat-card" data-color="success">
+          <div class="stat-icon"><i class="fa-solid fa-boxes-packing"></i></div>
+          <div class="stat-info">
+            <p class="stat-label">Total Peralatan</p>
+            <p class="stat-value" id="stat-peralatan">0</p>
+          </div>
+        </div>
+        <div class="stat-card" data-color="violet">
+          <div class="stat-icon"><i class="fa-solid fa-people-group"></i></div>
+          <div class="stat-info">
+            <p class="stat-label">Total Tim</p>
+            <p class="stat-value" id="stat-tim">0</p>
+          </div>
+        </div>
+        <div class="stat-card" data-color="danger">
+          <div class="stat-icon"><i class="fa-solid fa-database"></i></div>
+          <div class="stat-info">
+            <p class="stat-label">Storage</p>
+            <p class="stat-value" id="stat-storage">0 KB</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Aktivitas Terbaru</h3>
+            <p class="card-sub">Log perubahan konten</p>
+          </div>
+          <button class="btn-ghost-sm" onclick="clearActivityLog()">
+            <i class="fa-solid fa-trash"></i> Bersihkan
+          </button>
+        </div>
+        <div class="activity-list" id="activityList">
+          <div class="empty-state-sm">
+            <i class="fa-solid fa-inbox"></i>
+            <p>Belum ada aktivitas</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Backend Status</h3>
+            <p class="card-sub">Koneksi GitHub via Cloudflare Worker</p>
+          </div>
+        </div>
+        <div class="backend-status">
+          <div class="backend-item">
+            <div class="backend-dot" id="backend-dot"></div>
+            <div class="backend-info">
+              <span class="backend-name">GitHub Database</span>
+              <span class="backend-desc" id="backend-desc">Memuat...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ PAGE: ARTIKEL ═══════════════ -->
+    <section class="page" id="page-artikel">
+      <div class="page-toolbar">
+        <div class="search-box">
+          <i class="fa-solid fa-search"></i>
+          <input type="text" id="search-artikel" placeholder="Cari artikel..." oninput="filterList('artikel')">
+        </div>
+        <button class="btn-primary" onclick="openForm('artikel')">
+          <i class="fa-solid fa-plus"></i> Tambah Artikel
+        </button>
+      </div>
+
+      <div class="list-grid" id="list-artikel">
+        <div class="empty-state">
+          <i class="fa-solid fa-newspaper"></i>
+          <h3>Belum Ada Artikel</h3>
+          <p>Klik tombol <strong>Tambah Artikel</strong> untuk mulai.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ PAGE: TESTIMONI ═══════════════ -->
+    <section class="page" id="page-testimoni">
+      <div class="page-toolbar">
+        <div class="search-box">
+          <i class="fa-solid fa-search"></i>
+          <input type="text" id="search-testimoni" placeholder="Cari testimoni..." oninput="filterList('testimoni')">
+        </div>
+        <button class="btn-primary" onclick="openForm('testimoni')">
+          <i class="fa-solid fa-plus"></i> Tambah Testimoni
+        </button>
+      </div>
+
+      <div class="list-grid" id="list-testimoni">
+        <div class="empty-state">
+          <i class="fa-solid fa-star"></i>
+          <h3>Belum Ada Testimoni</h3>
+          <p>Klik tombol <strong>Tambah Testimoni</strong> untuk mulai.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ PAGE: GALERI ═══════════════ -->
+    <section class="page" id="page-galeri">
+      <div class="page-toolbar">
+        <div class="search-box">
+          <i class="fa-solid fa-search"></i>
+          <input type="text" id="search-galeri" placeholder="Cari galeri..." oninput="filterList('galeri')">
+        </div>
+        <button class="btn-primary" onclick="openForm('galeri')">
+          <i class="fa-solid fa-plus"></i> Tambah Galeri
+        </button>
+      </div>
+
+      <div class="list-grid grid-galeri" id="list-galeri">
+        <div class="empty-state">
+          <i class="fa-solid fa-images"></i>
+          <h3>Belum Ada Galeri</h3>
+          <p>Klik tombol <strong>Tambah Galeri</strong> untuk mulai.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ PAGE: PERALATAN ═══════════════ -->
+    <section class="page" id="page-peralatan">
+      <div class="page-toolbar">
+        <div class="search-box">
+          <i class="fa-solid fa-search"></i>
+          <input type="text" id="search-peralatan" placeholder="Cari peralatan..." oninput="filterList('peralatan')">
+        </div>
+        <button class="btn-primary" onclick="openForm('peralatan')">
+          <i class="fa-solid fa-plus"></i> Tambah Peralatan
+        </button>
+      </div>
+
+      <div class="list-grid" id="list-peralatan">
+        <div class="empty-state">
+          <i class="fa-solid fa-boxes-packing"></i>
+          <h3>Belum Ada Peralatan</h3>
+          <p>Klik tombol <strong>Tambah Peralatan</strong> untuk mulai.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ PAGE: TIM ═══════════════ -->
+    <section class="page" id="page-tim">
+      <div class="page-toolbar">
+        <div class="search-box">
+          <i class="fa-solid fa-search"></i>
+          <input type="text" id="search-tim" placeholder="Cari tim..." oninput="filterList('tim')">
+        </div>
+        <button class="btn-primary" onclick="openForm('tim')">
+          <i class="fa-solid fa-plus"></i> Tambah Tim
+        </button>
+      </div>
+
+      <div class="list-grid grid-tim" id="list-tim">
+        <div class="empty-state">
+          <i class="fa-solid fa-people-group"></i>
+          <h3>Belum Ada Tim</h3>
+          <p>Klik tombol <strong>Tambah Tim</strong> untuk mulai.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ PAGE: SETTINGS ═══════════════ -->
+    <section class="page" id="page-settings">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Backend Configuration</h3>
+            <p class="card-sub">Koneksi ke GitHub via Cloudflare Worker</p>
+          </div>
+        </div>
+
+        <div class="form">
+          <div class="form-group">
+            <label class="form-label">Worker URL</label>
+            <p style="font-family:var(--font-mono);font-size:0.82rem;color:var(--primary);word-break:break-all;background:var(--bg-elev);padding:0.6rem 0.9rem;border-radius:var(--radius-sm);" id="worker-url-display">-</p>
+            <p class="form-hint">Endpoint Cloudflare Worker yang jadi jembatan ke GitHub</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Akun Aktif</label>
+            <p style="font-family:var(--font-mono);font-size:0.82rem;color:var(--text-mute);background:var(--bg-elev);padding:0.6rem 0.9rem;border-radius:var(--radius-sm);" id="account-display">-</p>
+            <p class="form-hint">Semua simpan &amp; upload memakai sesi login ini — tidak ada kunci rahasia di browser lagi</p>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn-outline" onclick="refreshAll()">
+              <i class="fa-solid fa-plug"></i> Test Koneksi
+            </button>
+            <button class="btn-outline" onclick="window.open(document.getElementById('worker-url-display').textContent + '/health', '_blank')">
+              <i class="fa-solid fa-external-link"></i> Buka Health Check
+            </button>
+          </div>
+
+          <p class="form-hint" style="margin-top:0.5rem;">
+            <i class="fa-solid fa-info-circle"></i>
+            Alamat Worker diatur di <strong>js/dashboard/core/config.js</strong> (variabel <code>WORKER_URL</code>). Login &amp; akun dikelola di Cloudflare (KV).
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Ganti Password</h3>
+            <p class="card-sub">Ubah password akun yang sedang masuk</p>
+          </div>
+        </div>
+        <div class="form">
+          <div class="form-group">
+            <label class="form-label" for="pw-old">Password lama</label>
+            <input class="form-input" type="password" id="pw-old" autocomplete="current-password">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pw-new">Password baru <span class="req">*</span></label>
+            <input class="form-input" type="password" id="pw-new" autocomplete="new-password" placeholder="Minimal 8 karakter">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pw-confirm">Ulangi password baru</label>
+            <input class="form-input" type="password" id="pw-confirm" autocomplete="new-password">
+          </div>
+          <div class="form-actions">
+            <button class="btn-primary" onclick="handleChangePassword()">
+              <i class="fa-solid fa-key"></i> Simpan Password
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Data Backup</h3>
+            <p class="card-sub">Export & restore data JSON</p>
+          </div>
+        </div>
+
+        <div class="form">
+          <div class="form-actions">
+            <button class="btn-outline" onclick="exportData()">
+              <i class="fa-solid fa-download"></i> Export JSON
+            </button>
+            <button class="btn-outline" onclick="document.getElementById('importFile').click()">
+              <i class="fa-solid fa-upload"></i> Import JSON
+            </button>
+            <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+            <button class="btn-danger" onclick="resetAll()">
+              <i class="fa-solid fa-trash"></i> Reset Semua
+            </button>
+          </div>
+          <p class="form-hint" style="margin-top:0.5rem;">
+            <i class="fa-solid fa-info-circle"></i>
+            Data utama tersimpan di <strong>GitHub repo</strong> lu. Export cuma buat backup manual di lokal.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Cara Kerja Sistem</h3>
+            <p class="card-sub">Alur data dashboard → GitHub</p>
+          </div>
+        </div>
+
+        <div class="form">
+          <ol style="padding-left:1.2rem;font-size:0.85rem;color:var(--text-dim);line-height:1.8;">
+            <li>Lu klik <strong>Simpan</strong> di form (Artikel/Galeri/dll)</li>
+            <li>Dashboard kirim data ke <strong>Cloudflare Worker</strong></li>
+            <li>Worker verifikasi <strong>Admin Key</strong></li>
+            <li>Worker tulis <code>data.json</code> ke <strong>GitHub repo</strong></li>
+            <li>Data auto-tersedia di semua device yang buka dashboard</li>
+            <li>Landing page baca <code>data.json</code> dari GitHub → tampil ke pengunjung</li>
+          </ol>
+          <p class="form-hint" style="margin-top:0.5rem;">
+            <i class="fa-solid fa-shield-halved"></i>
+            Token GitHub & Admin Key <strong>gak pernah keluar dari Worker</strong> — aman dari hacker.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ PAGE: RIWAYAT LOGIN (owner) ═══════════════ -->
+    <section class="page" id="page-history">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Admin Sedang Masuk <span class="count-pill" id="onlineCount">0</span></h3>
+            <p class="card-sub">Aktif dalam 15 menit terakhir</p>
+          </div>
+          <div class="card-actions">
+            <button class="btn-ghost-sm" onclick="loadHistory(true)"><i class="fa-solid fa-rotate"></i> Perbarui</button>
+          </div>
+        </div>
+        <div id="onlineList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Riwayat Masuk</h3>
+            <p class="card-sub">200 aktivitas login terakhir</p>
+          </div>
+          <div class="card-actions">
+            <button class="btn-ghost-sm" onclick="clearLoginHistory()"><i class="fa-solid fa-trash"></i> Bersihkan</button>
+          </div>
+        </div>
+        <div class="hist-filters">
+          <button class="hist-chip active" data-filter="all" onclick="setHistoryFilter('all')">Semua</button>
+          <button class="hist-chip" data-filter="login" onclick="setHistoryFilter('login')">Masuk</button>
+          <button class="hist-chip" data-filter="logout" onclick="setHistoryFilter('logout')">Keluar</button>
+          <button class="hist-chip" data-filter="failed" onclick="setHistoryFilter('failed')">Gagal</button>
+        </div>
+        <div id="historyList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Daftar Akun</h3>
+            <p class="card-sub">Terakhir masuk &amp; jumlah login tiap admin</p>
+          </div>
+        </div>
+        <div id="accountList"></div>
+      </div>
+    </section>
+
+    <!-- (kartu ganti password ada di Pengaturan) -->
+
+
+  </div>
+
+</main>
+
+<!-- ═══════════════════════════════════════════════════════
+     MODAL FORM
+     ═══════════════════════════════════════════════════════ -->
+<div class="modal" id="modalForm">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeForm()" aria-label="Tutup">
+      <i class="fa-solid fa-times"></i>
+    </button>
+
+    <div class="modal-header">
+      <h3 id="modal-title">Tambah</h3>
+      <p class="modal-sub" id="modal-sub">Isi data di bawah ini</p>
+    </div>
+
+    <div class="modal-body" id="modal-body"></div>
+
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeForm()">Batal</button>
+      <button class="btn-primary" onclick="saveForm()">
+        <i class="fa-solid fa-floppy-disk"></i> Simpan
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     MODAL CONFIRM
+     ═══════════════════════════════════════════════════════ -->
+<div class="modal" id="modalConfirm">
+  <div class="modal-card modal-sm">
+    <button class="modal-close" onclick="closeConfirm()" aria-label="Tutup">
+      <i class="fa-solid fa-times"></i>
+    </button>
+
+    <div class="modal-header">
+      <h3 id="confirm-title">Konfirmasi</h3>
+      <p class="modal-sub" id="confirm-sub">Yakin?</p>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeConfirm()">Batal</button>
+      <button class="btn-danger" id="confirm-btn" onclick="runConfirm()">Ya, Hapus</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     LIGHTBOX
+     ═══════════════════════════════════════════════════════ -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox(event)">
+    <i class="fa-solid fa-times"></i>
+  </button>
+  <img id="lightboxImg" src="" alt="Preview">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     TOAST
+     ═══════════════════════════════════════════════════════ -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     LOADING
+     ═══════════════════════════════════════════════════════ -->
+<div class="loading" id="loading">
+  <div class="loading-spinner"></div>
+  <p class="loading-text" id="loadingText">Memuat...</p>
+</div>
+
+<!-- ═══ JS Dashboard (urutan penting: jangan diubah) ═══ -->
+<!-- core -->
+<script src="/js/dashboard/core/config.js"></script>
+<script src="/js/dashboard/core/utils.js"></script>
+<script src="/js/dashboard/core/state.js"></script>
+<script src="/js/dashboard/core/auth.js"></script>
+
+<!-- api -->
+<script src="/js/dashboard/api/worker-api.js"></script>
+
+<!-- core -->
+<script src="/js/dashboard/core/activity-log.js"></script>
+
+<!-- ui -->
+<script src="/js/dashboard/ui/toast.js"></script>
+<script src="/js/dashboard/ui/loading.js"></script>
+<script src="/js/dashboard/ui/theme.js"></script>
+<script src="/js/dashboard/ui/sidebar.js"></script>
+<script src="/js/dashboard/ui/navigation.js"></script>
+
+<!-- pages -->
+<script src="/js/dashboard/pages/overview.js"></script>
+<script src="/js/dashboard/pages/list.js"></script>
+<script src="/js/dashboard/pages/form.js"></script>
+
+<!-- api -->
+<script src="/js/dashboard/api/upload.js"></script>
+
+<!-- pages -->
+<script src="/js/dashboard/pages/delete.js"></script>
+
+<!-- ui -->
+<script src="/js/dashboard/ui/confirm.js"></script>
+<script src="/js/dashboard/ui/lightbox.js"></script>
+
+<!-- pages -->
+<script src="/js/dashboard/pages/settings.js"></script>
+<script src="/js/dashboard/pages/export-import.js"></script>
+<script src="/js/dashboard/pages/history.js"></script>
+<script src="/js/dashboard/pages/logout.js"></script>
+<script src="/js/dashboard/pages/refresh.js"></script>
+
+<!-- boot -->
+<script src="/js/dashboard/boot/init.js"></script>
+<script src="/js/dashboard/boot/expose-global.js"></script>
+<script src="/js/dashboard/boot/start.js"></script>
+</body>
+</html>

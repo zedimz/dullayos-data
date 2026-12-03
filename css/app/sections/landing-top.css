@@ -1,0 +1,70 @@
+/* ═══════════════════════════════════════════════════════════════════
+   LANDING TOP  (Hero + Trust Bar dalam satu blok)
+   - Tinggi minimal = 1 layar penuh, jadi section Artikel TIDAK
+     kelihatan sebelum user scroll.
+   - Warna biru latar turun sampai dasar blok, lalu memudar halus
+     ke warna section Artikel (var(--bg-alt)).
+   Ubah tampilan blok ini cukup di file ini.
+   ═══════════════════════════════════════════════════════════════════ */
+.landing-top {
+  --landing-wash: rgba(37, 99, 235, 0.16);   /* kekuatan warna biru di bawah */
+  --landing-fade: 5rem;                       /* tinggi pudar ke section Artikel */
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;      /* fallback browser lama */
+  min-height: 100svh;     /* layar HP: tinggi yang benar-benar terlihat */
+  overflow: hidden;
+  background: transparent;
+}
+
+/* Lapisan warna: biru makin pekat ke bawah, lalu pudar ke warna Artikel */
+.landing-top::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 30% at 50% 70%, var(--landing-wash) 0%, transparent 75%),
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(37, 99, 235, 0.05) 35%,
+      rgba(37, 99, 235, 0.12) 70%,
+      var(--bg-alt) 100%
+    );
+}
+
+[data-theme="dark"] .landing-top {
+  --landing-wash: rgba(59, 130, 246, 0.28);
+}
+[data-theme="dark"] .landing-top::before {
+  background:
+    radial-gradient(ellipse 90% 30% at 50% 70%, var(--landing-wash) 0%, transparent 75%),
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(59, 130, 246, 0.07) 35%,
+      rgba(59, 130, 246, 0.16) 70%,
+      var(--bg-alt) 100%
+    );
+}
+
+/* Hero ambil tinggi sesuai isi; Trust Bar mengisi sisa layar ke bawah.
+   overflow hero dilepas supaya glow-nya tidak terpotong jadi garis keras;
+   pemotongan sisi kanan sudah ditangani overflow: hidden milik .landing-top. */
+.landing-top .hero {
+  flex: 0 0 auto;
+  overflow: visible;
+}
+.landing-top .trust-bar {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 2rem;
+  padding-bottom: var(--landing-fade);
+}

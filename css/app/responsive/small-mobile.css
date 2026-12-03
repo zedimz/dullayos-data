@@ -1,0 +1,75 @@
+/* ═══════════════════════════════════════════════════════════════════
+   35. RESPONSIVE: SMALL MOBILE (≤ 480px)
+   ═══════════════════════════════════════════════════════════════════ */
+@media (max-width: 480px) {
+  body { font-size: 14px; }
+  .hero { margin-top: 76px; padding: 2.5rem 0.85rem 0; margin-bottom: 0; }
+  .hero-title { font-size: 1.8rem; }
+  .hero-subtitle { font-size: 0.9rem; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { width: 100%; }
+  .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; padding-top: 0.9rem; }
+  .hero-stat-value { font-size: 1.2rem; }
+  .hero-stat-label { font-size: 0.62rem; }
+
+  .nav-inner { padding: 0.8rem 0.85rem; gap: 0.5rem; }
+  .nav-logo { gap: 0.5rem; }
+  .nav-logo-icon { width: 38px; height: 38px; font-size: 1rem; }
+  .nav-logo-text span:first-child { font-size: 0.9rem; }
+  .nav-logo-text span:last-child { font-size: 0.55rem; letter-spacing: 0.8px; }
+  .icon-btn { width: 38px; height: 38px; font-size: 0.9rem; }
+
+  .section-title { font-size: 1.5rem; }
+  .section-header { margin-bottom: 2rem; }
+
+  .trust-marquee { animation-duration: 25s; }
+  .trust-item { font-size: 1.1rem; padding: 0 1.1rem; }
+  .trust-item i { font-size: 1.35rem; }
+  .trust-label { font-size: 0.7rem; letter-spacing: 1.5px; }
+
+  .blog, .features, .katalog, .equipment, .pricing,
+  .testimonials, .team, .timeline-section, .faq,
+  .lokasi, .cta, .newsletter { padding: 3rem 0.85rem; }
+
+  .filter-btn { padding: 0.55rem 1rem; font-size: 0.78rem; }
+  .search-box input { padding: 0.75rem 1rem 0.75rem 2.6rem; font-size: 0.85rem; }
+  .search-box i { left: 0.9rem; }
+
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+  .gallery-item-title { font-size: 0.75rem; }
+  .gallery-item-fav { width: 28px; height: 28px; font-size: 0.75rem; }
+
+  .testi-carousel { padding: 0 2.2rem; }
+  .testi-card { padding: 1.3rem 1.1rem; }
+  .testi-nav { width: 34px; height: 34px; font-size: 0.8rem; }
+  .testi-text { font-size: 0.88rem; }
+  .testi-avatar { width: 40px; height: 40px; font-size: 0.9rem; }
+
+  .team-avatar { width: 72px; height: 72px; font-size: 1.6rem; }
+  .team-card h3 { font-size: 0.95rem; }
+
+  .faq-question { padding: 1rem 1.1rem; font-size: 0.9rem; }
+  .faq-item.open .faq-answer { padding: 0 1.1rem 1.1rem; }
+  .faq-answer p { font-size: 0.85rem; }
+
+  .contact-item { padding: 1rem; gap: 0.8rem; }
+  .contact-item-icon { width: 40px; height: 40px; font-size: 1rem; }
+
+  .newsletter-form { flex-direction: column; }
+  .newsletter-form input { min-width: 0; width: 100%; }
+  .newsletter-form .btn { width: 100%; }
+
+  .footer-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+
+  .sticky-cta .btn { padding: 0.7rem 0.8rem; font-size: 0.82rem; }
+  .float-wa { width: 48px; height: 48px; font-size: 1.3rem; bottom: 5rem; }
+  .float-top { width: 40px; height: 40px; font-size: 0.9rem; bottom: 9rem; }
+  .sticky-cta { padding: 0.6rem; }
+
+  .modal-card { padding: 1.3rem 1rem; }
+  .modal-actions { flex-direction: column-reverse; }
+  .modal-actions .btn { width: 100%; }
+
+  .sidebar { width: 85vw; }
+}
